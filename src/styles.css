@@ -8,15 +8,14 @@
   --font-display: "Playfair Display", serif;
   --font-sans: "DM Sans", sans-serif;
 
+  /* Color Mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-cream: var(--cream);
   --color-cream-warm: var(--cream-warm);
   --color-amber-brand: var(--amber-brand);
-  --color-green-brand: var(--green-brand);
-  --color-berry: var(--berry);
-  --color-teal-brand: var(--teal-brand);
-  --color-gold: var(--gold);
+  --color-blue-brand: var(--blue-brand);
+  --color-yellow-brand: var(--yellow-brand);
   --color-earth: var(--earth);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -44,34 +43,52 @@
 :root {
   --radius: 0.75rem;
 
-  --cream: #FDF6EC;
-  --cream-warm: #FFF8F0;
-  --amber-brand: #E8730A;
-  --green-brand: #4A7C3F;
-  --berry: #C0392B;
-  --teal-brand: #1A8FA0;
-  --gold: #D4AC0D;
-  --earth: #3D2B1F;
+  /* --- LOGO COLOR PALETTE ---
+    Extracted directly from evaresst-logo.png 
+  */
+  --amber-brand: #F59E3F;
+  /* Bright Orange from text and fruit */
+  --blue-brand: #357DB9;
+  /* Blue from 'Agro Enterprise' */
+  --yellow-brand: #FDE047;
+  /* Bright Yellow from the glass/fruit center */
+  --earth: #5C1D16;
+  /* Deep Burgundy/Brown from the stylized 'E' */
 
-  --background: #FDF6EC;
-  --foreground: #3D2B1F;
+  /* Backgrounds */
+  --cream: #FFFCF8;
+  /* Lightened to make solid colors pop */
+  --cream-warm: #FFF5EA;
+
+  /* System Colors mapped to brand */
+  --background: var(--cream);
+  --foreground: var(--earth);
+
   --card: #FFFFFF;
-  --card-foreground: #3D2B1F;
+  --card-foreground: var(--earth);
   --popover: #FFFFFF;
-  --popover-foreground: #3D2B1F;
-  --primary: #E8730A;
+  --popover-foreground: var(--earth);
+
+  --primary: var(--amber-brand);
   --primary-foreground: #FFFFFF;
-  --secondary: #4A7C3F;
+
+  --secondary: var(--blue-brand);
   --secondary-foreground: #FFFFFF;
-  --muted: #FFF8F0;
-  --muted-foreground: #6b5a4a;
-  --accent: #FFF8F0;
-  --accent-foreground: #3D2B1F;
+
+  --muted: #F3EBE1;
+  --muted-foreground: #8A6863;
+  /* Lighter version of the burgundy */
+
+  --accent: var(--cream-warm);
+  --accent-foreground: var(--earth);
+
   --destructive: #C0392B;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(61, 43, 31, 0.12);
-  --input: rgba(61, 43, 31, 0.15);
-  --ring: #E8730A;
+
+  --border: rgba(92, 29, 22, 0.12);
+  /* Based on --earth */
+  --input: rgba(92, 29, 22, 0.15);
+  --ring: var(--amber-brand);
 }
 
 @layer base {
@@ -90,30 +107,103 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 }
 
+/* --- ANIMATIONS --- 
+*/
+
+/* 1. Existing Float Animations */
 @keyframes float-bottle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
-.animate-float-bottle { animation: float-bottle 4s ease-in-out infinite; }
+
+.animate-float-bottle {
+  animation: float-bottle 4s ease-in-out infinite;
+}
 
 @keyframes float-tag-1 {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
+
 @keyframes float-tag-2 {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
 }
+
 @keyframes float-tag-3 {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
-.animate-tag-1 { animation: float-tag-1 3s ease-in-out infinite; }
-.animate-tag-2 { animation: float-tag-2 4s ease-in-out infinite; }
-.animate-tag-3 { animation: float-tag-3 5s ease-in-out infinite; }
+
+.animate-tag-1 {
+  animation: float-tag-1 3s ease-in-out infinite;
+}
+
+.animate-tag-2 {
+  animation: float-tag-2 4s ease-in-out infinite;
+}
+
+.animate-tag-3 {
+  animation: float-tag-3 5s ease-in-out infinite;
+}
+
+/* 2. NEW: Premium Ambient Background Animation */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Apply this class to any large container (like your Hero or CTA) 
+  to get a smooth, shifting background matching your logo colors.
+*/
+.animate-bg-gradient {
+  background: linear-gradient(-45deg, #FFFCF8, #FFF5EA, #FDE04720, #F59E3F15, #357DB910);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
